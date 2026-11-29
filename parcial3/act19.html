@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 14 - Los primeros minutos cuentan | Seguridad Informática</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .evidence-viewer {
+            width: 100%;
+            max-height: 720px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #f8f9fa;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+        }
+        .evidence-viewer img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .evidence-viewer::-webkit-scrollbar {
+            width: 10px;
+        }
+        .evidence-viewer::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+        .evidence-viewer::-webkit-scrollbar-thumb {
+            background: var(--accent-dark, #5a3e2b);
+            border-radius: 5px;
+        }
+        .evidence-viewer::-webkit-scrollbar-thumb:hover {
+            background: #3d2a1c;
+        }
+        .viewer-hint {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+            text-align: center;
+        }
+        .code-block {
+            background-color: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="side-ornament left"></div>
+    <div class="side-ornament right"></div>
+    <div class="luxury-container fade-in">
+        
+        <header class="luxury-header">
+            <div class="header-content">
+                <h1>Actividad 14</h1>
+                <p class="alias">"Los primeros minutos cuentan: adquisición forense en escenas del crimen digital"</p>
+                <h2>Parcial 3 – Seguridad Informática</h2>
+                <p class="institution">
+                    <a href="index.html" style="color: var(--accent-dark); text-decoration: none;">← Volver al Listado del Parcial 3</a>
+                </p>
+            </div>
+        </header>
+
+        <main class="luxury-main">
+
+            <!-- SECCIÓN DE DESCARGA DEL INFORME -->
+            <section class="evidence-card" style="text-align: center; border-left: 4px solid var(--accent-dark);">
+                <div class="card-number">DOCX</div>
+                <h3>Informe Ejecutivo Completado</h3>
+                <p>
+                    Descarga el informe ejecutivo de la Actividad 14, el cual documenta la adquisición forense 
+                    en caliente de un sistema Windows comprometido.
+                </p>
+                
+                <a href="AroniaSilvaLuisEmmanuel-Act19.pdf" download class="btn-luxury" style="display: inline-block; text-decoration: none; margin-top: 15px;">
+                    Descargar Informe DOCX 📄
+                </a>
+            </section>
+
+            <!-- OBJETIVO -->
+            <section class="evidence-card">
+                <div class="card-number">01</div>
+                <h3>Objetivo de la Actividad</h3>
+                <p>
+                    Actuar como primer respondiente forense digital y realizar la adquisición de evidencia volátil y semivolátil en un sistema Windows en caliente. El objetivo es documentar el estado del sistema comprometido mediante comandos de línea de comandos, preservando información que desaparecería al apagar el equipo.
+                </p>
+            </section>
+
+            <!-- DESARROLLO -->
+            <section class="evidence-card">
+                <div class="card-number">02</div>
+                <h3>Desarrollo Técnico</h3>
+                <p>
+                    Se ejecutaron 20 procedimientos de adquisición desde el Símbolo del sistema y PowerShell. Cada salida fue redirigida a un archivo de texto para su posterior análisis. Se utilizó la herramienta <strong>NetUsers.exe</strong> para la identificación de usuarios actuales e históricos.
+                </p>
+                <ul>
+                    <li><strong>Información del sistema:</strong> Fecha, hora, procesos, servicios y datos generales del equipo.</li>
+                    <li><strong>Usuarios y sesiones:</strong> Usuarios actualmente logueados e historial de logons.</li>
+                    <li><strong>Red y conectividad:</strong> Configuración de red, NetBIOS, conexiones establecidas, caché DNS y tabla ARP.</li>
+                    <li><strong>Persistencia y configuración:</strong> Redes WiFi, historial de comandos, unidades mapeadas, recursos compartidos y tareas programadas.</li>
+                    <li><strong>Logs y sistema de archivos:</strong> Exportación de registros de eventos, archivo hosts y listado de directorios por fecha de creación.</li>
+                </ul>
+            </section>
+
+            <!-- RESUMEN DE EVIDENCIA -->
+            <section class="evidence-card">
+                <div class="card-number">03</div>
+                <h3>Evidencia Recopilada</h3>
+                <p>Se generaron los siguientes artefactos durante la adquisición:</p>
+                <ul>
+                    <li>Archivos de texto con la salida de cada comando (01 a 20).</li>
+                    <li>Exportación de logs de eventos (.evtx) del sistema, aplicación y seguridad.</li>
+                    <li>Capturas de pantalla de la ejecución de los bloques de comandos.</li>
+                    <li>Uso de NetUsers.exe para el análisis de usuarios actuales e históricos.</li>
+                </ul>
+                <p><strong>Conclusión principal:</strong> Con la evidencia recopilada no se identificaron indicios concluyentes de actividad maliciosa. Los procesos, servicios, tareas y configuraciones corresponden a un comportamiento normal del sistema.</p>
+            </section>
+
+           
+
+            <!-- CONCLUSIONES -->
+            <section class="evidence-card">
+                <div class="card-number">05</div>
+                <h3>Conclusiones</h3>
+                <p>
+                    Se completó exitosamente la adquisición de evidencia en caliente siguiendo el orden de volatilidad. La documentación de cada comando mediante redirección a archivos permite preservar la información para un análisis posterior.
+                </p>
+                <p>
+                    Aunque no se detectaron indicadores claros de compromiso en esta simulación, el procedimiento demuestra la importancia de actuar rápidamente en los primeros minutos de un incidente, ya que gran parte de la evidencia volátil (procesos, conexiones, sesiones) se pierde al apagar o reiniciar el equipo.
+                </p>
+                <p>
+                    Como siguientes pasos en una investigación real se recomienda la captura de memoria RAM, el cálculo de hashes de la evidencia recopilada y el análisis más profundo de los logs exportados.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="luxury-footer">
+            <p>&copy; 2026 Luis Emmanuel Aronia Silva. Parcial 3 - Portafolio de Evidencias.</p>
+        </footer>
+    </div>
+</body>
+</html>

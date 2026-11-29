@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 15 - La fotografía como testigo | Seguridad Informática</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos para el visor de la documentación (imágenes de la práctica) */
+        .evidence-viewer {
+            width: 100%;
+            max-height: 720px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #f8f9fa;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+        }
+        .evidence-viewer img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .evidence-viewer::-webkit-scrollbar {
+            width: 10px;
+        }
+        .evidence-viewer::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+        .evidence-viewer::-webkit-scrollbar-thumb {
+            background: var(--accent-dark, #5a3e2b);
+            border-radius: 5px;
+        }
+        .evidence-viewer::-webkit-scrollbar-thumb:hover {
+            background: #3d2a1c;
+        }
+        .viewer-hint {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+            text-align: center;
+        }
+        .code-block {
+            background-color: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="side-ornament left"></div>
+    <div class="side-ornament right"></div>
+    <div class="luxury-container fade-in">
+        
+        <header class="luxury-header">
+            <div class="header-content">
+                <h1>Actividad 15</h1>
+                <p class="alias">"La fotografía como testigo: extracción de metadatos GPS para geolocalización"</p>
+                <h2>Parcial 3 – Temas actuales en seguridad informática</h2>
+                <p class="institution">
+                    <a href="index.html" style="color: var(--accent-dark); text-decoration: none;">← Volver al Listado del Parcial 3</a>
+                </p>
+            </div>
+        </header>
+
+        <main class="luxury-main">
+
+            <!-- SECCIÓN DE DESCARGA DEL INFORME -->
+            <section class="evidence-card" style="text-align: center; border-left: 4px solid var(--accent-dark);">
+                <div class="card-number">DOCX</div>
+                <h3>Informe de Actividad Completado</h3>
+                <p>
+                    Descarga el documento formal de la Actividad 11, el cual detalla el análisis de metadatos 
+                    realizado con ExifTool sobre un documento de INTERPOL y una imagen JPEG.
+                </p>
+                
+                <a href="../informes/AroniaSilvaLuisEmmanuel-Act15.pdf" download class="btn-luxury" style="display: inline-block; text-decoration: none; margin-top: 15px;">
+                    Descargar Informe DOCX 📄
+                </a>
+            </section>
+
+            <!-- OBJETIVO -->
+            <section class="evidence-card">
+                <div class="card-number">01</div>
+                <h3>Objetivo de la Actividad</h3>
+                <p>
+                    Demostrar la importancia de los metadatos en el contexto de la informática forense mediante la extracción y análisis de información embebida en un documento de Microsoft Word (relacionado con INTERPOL) y una fotografía JPEG capturada con un dispositivo Xiaomi Mi A2 Lite, utilizando la herramienta <strong>ExifTool</strong>.
+                </p>
+            </section>
+
+            <!-- DESARROLLO -->
+            <section class="evidence-card">
+                <div class="card-number">02</div>
+                <h3>Desarrollo Técnico</h3>
+                <p>
+                    El análisis se realizó desde la línea de comandos de Windows utilizando ExifTool versión 12.68. Los pasos ejecutados fueron los siguientes:
+                </p>
+                <ul>
+                    <li><strong>Análisis del documento de INTERPOL:</strong> Extracción de metadatos del archivo <code>WOA database application form.docx</code>, identificando clasificación, plantilla, tiempo de edición, autoría y fechas.</li>
+                    <li><strong>Análisis de la imagen JPEG:</strong> Extracción de datos EXIF y GPS de <code>XiaomiMiA2Lite.jpg</code>, incluyendo parámetros técnicos de captura (ISO, longitud focal, flash) y coordenadas de geolocalización.</li>
+                    <li><strong>Conversión de coordenadas GPS:</strong> Transformación de las coordenadas extraídas a una ubicación geográfica reconocible.</li>
+                    <li><strong>Sanitización de metadatos:</strong> Eliminación completa de todos los metadatos de la imagen de muestra mediante el comando correspondiente.</li>
+                </ul>
+
+                <p><strong>Comandos principales utilizados:</strong></p>
+                <div class="code-block">
+..\exiftool.exe "WOA database application form.docx"<br>
+..\exiftool.exe XiaomiMiA2Lite.jpg<br>
+..\exiftool.exe -all= -overwrite_original XiaomiMiA2Lite.jpg
+                </div>
+            </section>
+
+            <!-- RESPUESTAS -->
+            <section class="evidence-card">
+                <div class="card-number">03</div>
+                <h3>Resultados del Análisis</h3>
+                
+                <h4 style="margin-top: 20px; color: var(--accent-dark);">Parte I – Documento WOA database application form.docx</h4>
+                <ul>
+                    <li><strong>Categorización INTERPOL:</strong> Unclassified</li>
+                    <li><strong>Template utilizado:</strong> G03 Basic Doc SP.dotx</li>
+                    <li><strong>Tiempo total de edición:</strong> 45 minutes</li>
+                    <li><strong>Compañía propietaria:</strong> OIPC - INTERPOL</li>
+                    <li><strong>Última modificación:</strong> Carolyn Lejeune</li>
+                    <li><strong>Fecha de creación:</strong> 2019:05:03 15:35:00Z</li>
+                    <li><strong>Creador:</strong> Carolyn Lejeune</li>
+                </ul>
+
+                <h4 style="margin-top: 20px; color: var(--accent-dark);">Parte II – Imagen XiaomiMiA2Lite.jpg</h4>
+                <ul>
+                    <li><strong>ISO:</strong> 100</li>
+                    <li><strong>Longitud focal:</strong> 3.8 mm (equivalente a 26 mm)</li>
+                    <li><strong>Flash:</strong> No se utilizó (Off, Did not fire)</li>
+                    <li><strong>Fecha de creación:</strong> 2020:05:28 18:11:41</li>
+                    <li><strong>GPS:</strong> 51° 15' 12.99" N, 0° 32' 21.93" W</li>
+                    <li><strong>Ubicación:</strong> Zona cercana a Normandy / Ash / Tongham, Surrey, Inglaterra (proximidades de Aldershot y Farnham)</li>
+                </ul>
+            </section>
+
+            <!-- VISOR DE EVIDENCIAS -->
+            <section class="evidence-card">
+                <div class="card-number">04</div>
+                <h3>Evidencia Visual – Proceso de Análisis</h3>
+                <p>
+                    A continuación se muestran las capturas del procedimiento realizado con ExifTool, desde la navegación en la línea de comandos hasta la extracción de metadatos y la limpieza de la imagen.
+                </p>
+                
+                <div class="evidence-viewer">
+                    <!-- Reemplaza estas rutas con las imágenes reales de tu práctica -->
+                    <img src="../Images/act11_1.png" alt="Navegación a la carpeta de trabajo">
+                    <img src="../Images/act11_2.png" alt="Extracción de metadatos del documento DOCX">
+                    <img src="../Images/act11_3.png" alt="Extracción de metadatos de la imagen JPEG">
+                    <img src="../Images/act11_4.png" alt="Coordenadas GPS extraídas">
+                    <img src="../Images/act11_5.png" alt="Eliminación de metadatos de la imagen">
+                </div>
+                <p class="viewer-hint">↓ Desliza hacia abajo para ver todas las capturas ↓</p>
+            </section>
+
+            <!-- CONCLUSIONES -->
+            <section class="evidence-card">
+                <div class="card-number">05</div>
+                <h3>Conclusiones</h3>
+                <p>
+                    El análisis realizado demuestra que los metadatos constituyen una fuente de evidencia digital de alto valor en investigaciones forenses. En el caso del documento de INTERPOL se pudo identificar la clasificación de seguridad, el template utilizado, el tiempo de edición, la organización propietaria y los responsables de la creación y última modificación del archivo.
+                </p>
+                <p>
+                    En el caso de la fotografía tomada con un Xiaomi Mi A2 Lite, la extracción de los datos EXIF y GPS permitió determinar las condiciones técnicas de captura (ISO, longitud focal, ausencia de flash) y, especialmente, la geolocalización precisa del lugar donde se tomó la imagen, ubicada en el condado de Surrey, Inglaterra. Finalmente, se aplicó exitosamente el procedimiento de limpieza de metadatos.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="luxury-footer">
+            <p>&copy; 2026 Luis Emmanuel Aronia Silva. Parcial 2 - Portafolio de Evidencias.</p>
+        </footer>
+    </div>
+</body>
+</html>

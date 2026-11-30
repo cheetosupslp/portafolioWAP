@@ -8,288 +8,421 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
+        /* Barra superior fija */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--accent-light);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 300;
+            backdrop-filter: blur(10px);
+        }
+        .top-bar .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--accent-dark);
+            letter-spacing: 1px;
+        }
+        .top-bar nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-left: 25px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        .top-bar nav a:hover { border-bottom-color: var(--accent-medium); }
+        .top-bar nav a.active { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+
+        /* Ajuste del body por la barra fija */
+        body { padding-top: 70px; }
+
+        /* Hero mejorado */
+        .hero-section {
+            text-align: center;
+            padding: 50px 20px 40px;
+        }
+        .hero-section h1 {
+            font-size: 3.2rem;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+        .hero-section .alias {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Barra de progreso */
+        .progress-section {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-light);
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin: 30px 0 40px;
+            box-shadow: 0 10px 30px rgba(124, 95, 121, 0.06);
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .progress-bar {
+            height: 8px;
+            background: var(--accent-light);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+        .progress-bar span {
+            height: 100%;
+            transition: width 0.6s ease;
+        }
+        .progress-bar .p1 { background: #7C5F79; width: 22%; }
+        .progress-bar .p2 { background: #A888A5; width: 39%; }
+        .progress-bar .p3 { background: #D4B5D1; width: 28%; }
+        .progress-bar .pr { background: #E8D5C4; width: 11%; }
+        .progress-legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 12px;
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .progress-legend span { display: flex; align-items: center; gap: 6px; }
+        .progress-legend i {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        /* Buscador */
+        .search-box {
+            margin: 20px 0 30px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid var(--accent-light);
+            border-radius: 8px;
+            background: var(--card-bg);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-medium);
+            box-shadow: 0 0 0 3px rgba(184, 163, 182, 0.15);
+        }
+        .search-box input::placeholder { color: var(--accent-medium); }
+
+        /* Tags en las cards */
+        .act-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-top: 6px;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+        }
+        .tag-p1 { background: rgba(124, 95, 121, 0.15); }
+        .tag-p2 { background: rgba(168, 136, 165, 0.2); }
+        .tag-p3 { background: rgba(212, 181, 209, 0.25); }
+        .tag-pr { background: rgba(232, 213, 196, 0.3); }
+
+        /* Activity row */
         .activity-row {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 0;
         }
-        .activity-row .activity-card-horizontal {
-            flex: 1;
-            margin: 0;
-        }
-        .btn-download {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--accent-dark);
-            color: white;
-            text-decoration: none;
-            padding: 14px 16px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            min-width: 50px;
-            height: 100%;
-            box-sizing: border-box;
-        }
-        .btn-download:hover {
-            background: var(--text-main);
-            transform: translateY(-2px);
-        }
-        @media (max-width: 600px) {
-            .activity-row {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .btn-download {
-                width: 100%;
-                justify-content: center;
-                margin-top: 8px;
-            }
-        }
+        .activity-row .activity-card-horizontal { flex: 1; margin: 0; }
     </style>
 </head>
 <body>
     <div class="side-ornament left"></div>
     <div class="side-ornament right"></div>
 
+    <!-- Barra superior fija -->
+    <div class="top-bar">
+        <div class="brand">L.7</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="indice-portafolio.html" class="active">Índice</a>
+            <a href="parcial1/index.html">Parcial 1</a>
+            <a href="parcial2/index.html">Parcial 2</a>
+            <a href="parcial3/index.html">Parcial 3</a>
+        </nav>
+    </div>
+
     <div class="luxury-container fade-in">
         
-        <header class="luxury-header">
-            <div class="header-content">
-                <h1>Índice-Portafolio</h1>
-                <p class="alias">"Listado completo de actividades evaluables"</p>
-                <h2>CNO IV – Seguridad Informática</h2>
-                <p class="institution">
-                    <a href="index.html" style="color: var(--accent-dark); text-decoration: none;">← Volver al Inicio</a>
-                </p>
-            </div>
+        <header class="hero-section">
+            <h1>Índice-Portafolio</h1>
+            <p class="alias">"Listado completo de actividades evaluables"</p>
+            <h2>CNO IV – Seguridad Informática</h2>
+            <p class="institution">
+                <a href="index.html" style="color: var(--accent-dark); text-decoration: none;">← Volver al Inicio</a>
+            </p>
         </header>
 
         <main class="luxury-main">
 
-            <section class="evidence-card">
-                <div class="card-number">18</div>
-                <h3>Actividades y Proyectos</h3>
-                <p>A continuación se presenta el índice completo de las 18 actividades y proyectos. Cada una incluye el enlace a su página y un botón de descarga del informe en PDF.</p>
-            </section>
+            <!-- Barra de progreso -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span>Cobertura del curso</span>
+                    <span>18 evidencias documentadas</span>
+                </div>
+                <div class="progress-bar">
+                    <span class="p1"></span>
+                    <span class="p2"></span>
+                    <span class="p3"></span>
+                    <span class="pr"></span>
+                </div>
+                <div class="progress-legend">
+                    <span><i style="background:#7C5F79"></i> Parcial 1 (4)</span>
+                    <span><i style="background:#A888A5"></i> Parcial 2 (8)</span>
+                    <span><i style="background:#D4B5D1"></i> Parcial 3 (6)</span>
+                </div>
+            </div>
 
-            <div class="activity-list">
+            <!-- Buscador -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar actividad (ej. Path Traversal, Forense, GPS...)">
+            </div>
 
-                <!-- Act.01 -->
-                <div class="activity-row">
+            <div class="activity-list" id="activityList">
+
+                <div class="activity-row" data-search="act01 análisis ciberataque banco chile">
                     <a href="parcial1/act01.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">01</div>
                         <div class="act-info">
                             <h3>Act.01</h3>
                             <p>Análisis en grupo de un ciberataque real y su impacto empresarial</p>
+                            <span class="act-tag tag-p1">Parcial 1</span>
                         </div>
                     </a>
                     <a href="informes/Equipo2-act01.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.03 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act03 keylogger esc teclado">
                     <a href="parcial1/act03.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">03</div>
                         <div class="act-info">
                             <h3>Act.03</h3>
                             <p>No presiones Esc... todavía</p>
+                            <span class="act-tag tag-p1">Parcial 1</span>
                         </div>
                     </a>
                     <a href="parcial1/Informe_Actividad_03.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.04 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act04 phishing página convincente">
                     <a href="parcial1/act04.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">04</div>
                         <div class="act-info">
                             <h3>Act.04</h3>
                             <p>Una página demasiado convincente</p>
+                            <span class="act-tag tag-p1">Parcial 1</span>
                         </div>
                     </a>
                     <a href="parcial1/Informe_Actividad_04.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- PR01 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="pr01 walkthrough práctica">
                     <a href="parcial1/pr.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">PR01</div>
                         <div class="act-info">
                             <h3>PR01</h3>
                             <p>De la teoría a la práctica: walkthrough en acción</p>
+                            <span class="act-tag tag-pr">Proyecto</span>
                         </div>
                     </a>
                     <a href="parcial1/Informe_PR.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.07 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act07 path traversal simple">
                     <a href="parcial2/act07.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">07</div>
                         <div class="act-info">
                             <h3>Act.07</h3>
                             <p>Road to hall of fame (File Path traversal - simple case)</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="informes/informe_lab1.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.08 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act08 path traversal absolute bypass">
                     <a href="parcial2/act08.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">08</div>
                         <div class="act-info">
                             <h3>Act.08</h3>
                             <p>Road to hall of fame (absolute path bypass)</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="informes/informe_lab2.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.09 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act09 path traversal stripped">
                     <a href="parcial2/act09.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">09</div>
                         <div class="act-info">
                             <h3>Act.09</h3>
                             <p>Road to hall of fame (stripped non-recursively)</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="informes/informe_lab3.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.10 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act10 path traversal url decode">
                     <a href="parcial2/act10.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">10</div>
                         <div class="act-info">
                             <h3>Act.10</h3>
                             <p>Road to hall of fame (superfluous url-decode)</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="informes/informe_lab4.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.11 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act11 path traversal validation">
                     <a href="parcial2/act11.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">11</div>
                         <div class="act-info">
                             <h3>Act.11</h3>
                             <p>Road to hall of fame (validation of start of path)</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="informes/informe_lab5.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.12 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act12 path traversal null byte">
                     <a href="parcial2/act12.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">12</div>
                         <div class="act-info">
                             <h3>Act.12</h3>
                             <p>Road to hall of fame (null byte bypass)</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="informes/informe_lab6.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.13 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act13 red team pentesting file server">
                     <a href="parcial2/act13.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">13</div>
                         <div class="act-info">
                             <h3>Act.13</h3>
                             <p>Red team report: pentesting My File Server 1</p>
+                            <span class="act-tag tag-p2">Parcial 2</span>
                         </div>
                     </a>
                     <a href="parcial2/Informe_RedTeam_MyFileServer1.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- PR02 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="pr02 gobernanza cumplimiento">
                     <a href="parcial2/pr02.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">PR02</div>
                         <div class="act-info">
                             <h3>PR02</h3>
                             <p>Blindando la información: gobernanza y cumplimiento</p>
+                            <span class="act-tag tag-pr">Proyecto</span>
                         </div>
                     </a>
-                    <a href="informes/02.AroniaSilvaLuisEmmanuel_InformeSeguridadOfensiva.pdf" download class="btn-download" target="_blank">PDF</a>
+                    <a href="#" class="btn-download" style="opacity:0.4;pointer-events:none;">PDF</a>
                 </div>
 
-                <!-- Act.15 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act15 metadatos gps fotografía forense">
                     <a href="parcial3/act15.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">15</div>
                         <div class="act-info">
                             <h3>Act.15</h3>
                             <p>La fotografía como testigo: extracción de metadatos GPS</p>
+                            <span class="act-tag tag-p3">Parcial 3</span>
                         </div>
                     </a>
                     <a href="informes/AroniaSilvaLuisEmmanuel-Act15.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.16 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act16 ftk imager adquisición forense">
                     <a href="parcial3/act16.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">16</div>
                         <div class="act-info">
                             <h3>Act.16</h3>
                             <p>La verdad en los bits: adquisición forense con FTK Imager</p>
+                            <span class="act-tag tag-p3">Parcial 3</span>
                         </div>
                     </a>
                     <a href="parcial3/AroniaSilvaLuisEmmanuel-Act16.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.17 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act17 memoria ram volcado forense">
                     <a href="parcial3/act17.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">17</div>
                         <div class="act-info">
                             <h3>Act.17</h3>
                             <p>La memoria del crimen: extracción de evidencia de un volcado RAM</p>
+                            <span class="act-tag tag-p3">Parcial 3</span>
                         </div>
                     </a>
                     <a href="parcial3/AroniaSilvaLuisEmmanuel-Act17.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.18 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act18 huella digital cibercriminal forense">
                     <a href="parcial3/act18.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">18</div>
                         <div class="act-info">
                             <h3>Act.18</h3>
                             <p>La investigación forense: la huella digital de un cibercriminal</p>
+                            <span class="act-tag tag-p3">Parcial 3</span>
                         </div>
                     </a>
                     <a href="parcial3/AroniaSilvaLuisEmmanuel-Act18.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- Act.19 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="act19 primeros minutos escena crimen digital">
                     <a href="parcial3/act19.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">19</div>
                         <div class="act-info">
                             <h3>Act.19</h3>
                             <p>Los primeros minutos cuentan: adquisición forense en escenas del crimen digital</p>
+                            <span class="act-tag tag-p3">Parcial 3</span>
                         </div>
                     </a>
                     <a href="informes/AroniaSilvaLuisEmmanuel-Act19.pdf" download class="btn-download" target="_blank">PDF</a>
                 </div>
 
-                <!-- PR03 -->
-                <div class="activity-row">
+                <div class="activity-row" data-search="pr03 operación narcos">
                     <a href="parcial3/pr03.html" target="_blank" class="activity-card-horizontal">
                         <div class="act-number">PR03</div>
                         <div class="act-info">
                             <h3>PR03</h3>
                             <p>Operación narcos</p>
+                            <span class="act-tag tag-pr">Proyecto</span>
                         </div>
                     </a>
                     <a href="parcial3/Aronia Silva Luis Emmanuel - PR03.pdf" download class="btn-download" target="_blank">PDF</a>
@@ -299,26 +432,31 @@
 
         </main>
 
-        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
-        🌙
-        </button>
-        
-        <script>
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme');
-            const next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
-        }
-        const saved = localStorage.getItem('theme');
-        if (saved) document.documentElement.setAttribute('data-theme', saved);
-        </script>
-
         <footer class="luxury-footer">
             <p>&copy; 2026 Luis Emmanuel Aronia Silva. Índice del Portafolio – Programación WAP.</p>
         </footer>
     </div>
+
+    <!-- Dark mode toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+    <script>
+    function toggleTheme() {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+    if (localStorage.getItem('theme')) document.documentElement.setAttribute('data-theme', localStorage.getItem('theme'));
+
+    // Buscador
+    document.getElementById('searchInput').addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        document.querySelectorAll('.activity-row').forEach(row => {
+            const text = row.getAttribute('data-search') || '';
+            row.style.display = text.includes(query) ? 'flex' : 'none';
+        });
+    });
+    </script>
 </body>
 </html>

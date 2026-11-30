@@ -1,11 +1,27 @@
+/* ============================================
+   PORTAFOLIO WAP - Style Completo Corregido
+   ============================================ */
+
 :root {
     --bg-color: #FDFBF7;
-    --text-main: #3E3843; 
-    --accent-light: #EBE4EB; 
-    --accent-medium: #B8A3B6; 
-    --accent-dark: #7C5F79; 
+    --text-main: #3E3843;
+    --accent-light: #EBE4EB;
+    --accent-medium: #B8A3B6;
+    --accent-dark: #7C5F79;
     --card-bg: #FFFFFF;
 }
+
+[data-theme="dark"] {
+    --bg-color: #1A161C;
+    --text-main: #E8E2E9;
+    --accent-light: #3A2F3C;
+    --accent-medium: #A888A5;
+    --accent-dark: #D4B5D1;
+    --card-bg: #242028;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Lato', sans-serif;
@@ -17,6 +33,7 @@ body {
     display: flex;
     justify-content: center;
     line-height: 1.8;
+    transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 .fade-in { animation: fadeIn 1.5s ease-out; }
@@ -27,12 +44,12 @@ body {
 
 .luxury-container {
     width: 100%;
-    max-width: 850px; 
-    position: relative; 
+    max-width: 850px;
+    position: relative;
     z-index: 1;
 }
 
-h1, h2, h3, .card-number, .alias {
+h1, h2, h3, .card-number, .alias, .act-number {
     font-family: 'Playfair Display', serif;
     font-weight: 400;
     color: var(--accent-dark);
@@ -43,6 +60,19 @@ h1, h2, h3, .card-number, .alias {
     margin-bottom: 70px;
     padding-bottom: 40px;
     border-bottom: 1px solid var(--accent-light);
+    position: relative;
+}
+
+.luxury-header::after {
+    content: "◆";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-color);
+    padding: 0 12px;
+    color: var(--accent-medium);
+    font-size: 0.65rem;
 }
 
 .header-content h1 {
@@ -71,8 +101,7 @@ h1, h2, h3, .card-number, .alias {
     margin-top: 5px;
 }
 
-/* Navegación */
-/* --- NAVEGACIÓN PRINCIPAL --- */
+/* ========== NAVEGACIÓN ========== */
 .luxury-nav ul {
     list-style: none;
     padding: 0;
@@ -83,7 +112,7 @@ h1, h2, h3, .card-number, .alias {
 }
 
 .luxury-nav > ul > li {
-    position: relative; 
+    position: relative;
 }
 
 .luxury-nav a {
@@ -103,19 +132,20 @@ h1, h2, h3, .card-number, .alias {
 
 .luxury-nav ul li.dropdown {
     display: inline-block;
+    position: relative;
 }
 
 .luxury-nav .dropdown-menu {
-    display: none; 
+    display: none;
     position: absolute;
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #FFFFFF; 
+    background-color: var(--card-bg);
     border: 1px solid var(--accent-light);
-    box-shadow: 0 15px 30px rgba(124, 95, 121, 0.08); 
+    box-shadow: 0 15px 30px rgba(124, 95, 121, 0.08);
     min-width: 170px;
-    padding: 10px 0; 
+    padding: 10px 0;
     margin: 0;
     list-style: none;
     z-index: 1000;
@@ -125,7 +155,7 @@ h1, h2, h3, .card-number, .alias {
 .luxury-nav .dropdown-menu::before {
     content: "";
     position: absolute;
-    top: -15px; 
+    top: -15px;
     left: 0;
     width: 100%;
     height: 15px;
@@ -160,14 +190,21 @@ h1, h2, h3, .card-number, .alias {
     border: none;
 }
 
+/* ========== TARJETAS ========== */
 .evidence-card {
     background-color: var(--card-bg);
     padding: 55px;
     margin-bottom: 40px;
-    border-radius: 4px; 
-    box-shadow: 0 15px 40px rgba(124, 95, 121, 0.04); 
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(124, 95, 121, 0.04);
     border-top: 4px solid var(--accent-light);
     position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.evidence-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(124, 95, 121, 0.1);
 }
 
 .card-number {
@@ -204,10 +241,60 @@ h1, h2, h3, .card-number, .alias {
     top: 8px;
 }
 
-.luxury-form {
+/* ========== ÍNDICE / ACTIVIDADES ========== */
+.activity-list {
     display: flex;
     flex-direction: column;
+    gap: 25px;
 }
+
+.activity-card-horizontal {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 30px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: 0 10px 30px rgba(124, 95, 121, 0.05);
+    border: 1px solid var(--accent-light);
+    border-left: 4px solid var(--accent-medium);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-card-horizontal:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-medium);
+    border-left-color: var(--accent-dark);
+    box-shadow: 0 15px 35px rgba(124, 95, 121, 0.1);
+}
+
+.act-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--accent-dark);
+    margin-right: 35px;
+    font-style: italic;
+    min-width: 45px;
+}
+
+.act-info { flex-grow: 1; }
+
+.act-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+    color: var(--accent-dark);
+}
+
+.act-info p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    opacity: 0.85;
+}
+
+/* ========== FORMULARIO ========== */
+.luxury-form { display: flex; flex-direction: column; }
 
 .luxury-form label {
     font-size: 0.75rem;
@@ -253,6 +340,7 @@ h1, h2, h3, .card-number, .alias {
     transform: translateY(-2px);
 }
 
+/* ========== FOOTER ========== */
 .luxury-footer {
     text-align: center;
     margin-top: 60px;
@@ -263,6 +351,7 @@ h1, h2, h3, .card-number, .alias {
     letter-spacing: 1px;
 }
 
+/* ========== ORNAMENTOS LATERALES ========== */
 .side-ornament {
     position: fixed;
     top: 8vh;
@@ -272,151 +361,64 @@ h1, h2, h3, .card-number, .alias {
     z-index: 0;
 }
 
-.side-ornament.left {
-    left: 6vw; 
-}
-
-.side-ornament.right {
-    right: 6vw; 
-}
+.side-ornament.left { left: 6vw; }
+.side-ornament.right { right: 6vw; }
 
 .side-ornament::before,
 .side-ornament::after {
     content: "";
     position: absolute;
-    left: -7px; 
+    left: -7px;
     width: 15px;
     height: 15px;
-    background-color: var(--bg-color); 
-    
+    background-color: var(--bg-color);
     background-image: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 15 15' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.5 0 C7.5 4, 11 7.5, 15 7.5 C11 7.5, 7.5 11, 7.5 15 C7.5 11, 4 7.5, 0 7.5 C4 7.5, 7.5 4, 7.5 0 Z' fill='%23B8A3B6'/%3E%3C/svg%3E");
     background-size: cover;
 }
 
-.side-ornament::before {
-    top: -15px; 
-}
-
-.side-ornament::after {
-    bottom: -15px; 
-}
+.side-ornament::before { top: -15px; }
+.side-ornament::after { bottom: -15px; }
 
 @media (max-width: 1100px) {
-    .side-ornament {
-        display: none;
-    }
+    .side-ornament { display: none; }
 }
 
-
-.luxury-nav ul li.dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-.luxury-nav .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #FFFFFF; 
+/* ========== DARK MODE TOGGLE ========== */
+.theme-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--card-bg);
     border: 1px solid var(--accent-light);
-    box-shadow: 0 15px 30px rgba(124, 95, 121, 0.08); 
-    min-width: 150px;
-    padding: 10px 0; 
-    margin: 0;
-    list-style: none;
-    z-index: 1000;
-    border-radius: 4px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 200;
+    transition: transform 0.3s ease;
 }
 
-.luxury-nav .dropdown-menu::before {
-    content: "";
-    position: absolute;
-    top: -15px; 
-    left: 0;
-    width: 100%;
-    height: 15px;
-    background: transparent;
-}
+.theme-toggle:hover { transform: scale(1.1); }
 
-.luxury-nav .dropdown:hover .dropdown-menu {
-    display: block;
-}
-
-.luxury-nav .dropdown-menu li {
-    display: block;
-    margin: 0;
-}
-
-.luxury-nav .dropdown-menu li a {
-    color: var(--text-main);
-    padding: 10px 20px;
-    text-decoration: none;
-    display: block;
-    text-align: center;
-    font-family: 'Lato', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.luxury-nav .dropdown-menu li a:hover {
-    background-color: var(--accent-light);
-    color: var(--accent-dark);
-}
-
-/* rectangulos para acts */
-/* --- TARJETAS HORIZONTALES DE ACTIVIDADES (SIN FLECHAS Y BIEN SEPARADAS) --- */
-.activity-list {
-    display: flex;
-    flex-direction: column;
-    gap: 25px; /* Espacio de separación claro entre cada rectángulo */
-}
-
-.activity-card-horizontal {
+/* ========== BOTÓN DESCARGA (ÍNDICE) ========== */
+.btn-download {
     display: flex;
     align-items: center;
-    background-color: var(--card-bg);
-    padding: 30px 40px;
-    border-radius: 6px;
+    justify-content: center;
+    background: var(--accent-dark);
+    color: white;
     text-decoration: none;
-    color: var(--text-main);
-    box-shadow: 0 10px 30px rgba(124, 95, 121, 0.05);
-    border: 1px solid var(--accent-light);
-    border-left: 4px solid var(--accent-medium); /* Detalle elegante a la izquierda */
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    min-width: 50px;
 }
 
-.activity-card-horizontal:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent-medium);
-    border-left-color: var(--accent-dark);
-    box-shadow: 0 15px 35px rgba(124, 95, 121, 0.1);
-}
-
-.act-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    color: var(--accent-dark);
-    margin-right: 35px;
-    font-style: italic;
-    min-width: 45px;
-}
-
-.act-info {
-    flex-grow: 1;
-}
-
-.act-info h3 {
-    margin: 0 0 6px 0;
-    font-size: 1.35rem;
-    color: var(--accent-dark);
-}
-
-.act-info p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--text-main);
-    opacity: 0.85;
+.btn-download:hover {
+    background: var(--text-main);
+    transform: translateY(-2px);
 }

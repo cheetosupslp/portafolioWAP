@@ -299,6 +299,23 @@
 
         </main>
 
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+        🌙
+        </button>
+        
+        <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.setAttribute('data-theme', saved);
+        </script>
+
         <footer class="luxury-footer">
             <p>&copy; 2026 Luis Emmanuel Aronia Silva. Índice del Portafolio – Programación WAP.</p>
         </footer>

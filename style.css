@@ -422,3 +422,57 @@ h1, h2, h3, .card-number, .alias, .act-number {
     background: var(--text-main);
     transform: translateY(-2px);
 }
+
+/* ========== MENÚ LATERAL ========== */
+.side-menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 60px;
+    background: var(--card-bg);
+    border-right: 1px solid var(--accent-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 25px;
+    z-index: 150;
+    transition: width 0.35s ease;
+    overflow: hidden;
+}
+
+.side-menu:hover {
+    width: 200px;
+}
+
+.side-menu a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 14px 18px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.side-menu a:hover {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+}
+
+.side-menu a span {
+    margin-left: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.side-menu:hover a span {
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .side-menu { display: none; }
+}
